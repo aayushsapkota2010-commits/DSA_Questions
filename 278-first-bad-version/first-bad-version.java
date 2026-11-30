@@ -7,14 +7,13 @@ public class Solution extends VersionControl {
         int low=1, high=n;
         int ans=0;
 
-        while(low<=high)
+        while(low<high)
         {
             int mid=low+(high-low)/2;
 
             if(isBadVersion(mid))
             {
-                ans=mid;
-                high=mid-1;
+              high=mid;
 
             }
             else{
@@ -23,7 +22,7 @@ public class Solution extends VersionControl {
 
         }
 
-return ans;
+return low;
         
     }
 }
