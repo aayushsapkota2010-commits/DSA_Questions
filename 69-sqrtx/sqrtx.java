@@ -1,18 +1,24 @@
 class Solution {
     public int mySqrt(int x) {
+        int low=1, high=x;
         int ans=0;
-        for(int i=1;i<=x;i++)
+
+        while(low<=high)
         {
-            long val=(long)i*i;
+            int mid=low+(high-low)/2;
+
+            long val=(long)mid*mid;
 
             if(val>x)
             {
-                break;
+                high=mid-1;
             }
-            ans=i;
+            else{
+                ans=mid;
+                low=mid+1;
+            }
         }
         return ans;
-        
         
     }
 }
