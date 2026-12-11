@@ -14,37 +14,40 @@ class Solution {
         {
             return head;
         }
-        ListNode curr=head;
         int size=0;
+
+        ListNode curr=head;
         ListNode prev=null;
-    
+
         while(curr!=null)
         {
             size++;
             prev=curr;
             curr=curr.next;
         }
-
+        
         int newK=k%size;
-           if (newK == 0) {
+        if(newK==0)
+        {
             return head;
         }
         int diff=size-newK;
 
         int i=0;
         curr=head;
+
         while(i<diff-1)
         {
             curr=curr.next;
             i++;
         }
+
         ListNode newHead=curr.next;
         curr.next=null;
         prev.next=head;
-        
+
 
         return newHead;
 
-        
     }
 }
