@@ -1,129 +1,85 @@
-class ListNode {
-    int val;
-    ListNode prev;
-    ListNode next;
-
-    ListNode(int x) {
-        val = x;
-    }
-}
-
 class MyLinkedList {
     ListNode head;
-    ListNode tail;
     int size;
 
     public MyLinkedList() {
-        head = new ListNode(0);
-        tail = new ListNode(0);
-
-        head.next = tail;
-        tail.prev = head;
-
-        size = 0;
+        head=new ListNode(0);
+        size=0;
     }
-
+    
     public int get(int index) {
-        if (index < 0 || index >= size) {
+        if(index<0)
+        {
             return -1;
         }
-
-        ListNode curr;
-
-        // Traverse from head
-        if (index < size / 2) {
-            curr = head.next;
-
-            for (int i = 0; i < index; i++) {
-                curr = curr.next;
-            }
+        if(index>=size)
+        {
+            return -1;
         }
-        // Traverse from tail
-        else {
-            curr = tail.prev;
-
-            for (int i = size - 1; i > index; i--) {
-                curr = curr.prev;
-            }
+        ListNode curr=head.next;
+        for(int i=0;i<index;i++)
+        {
+            curr=curr.next;
         }
-
         return curr.val;
     }
-
+    
     public void addAtHead(int val) {
-        addAtIndex(0, val);
+     addAtIndex(0,val);
+        
     }
-
+    
     public void addAtTail(int val) {
-        addAtIndex(size, val);
+        addAtIndex(size,val);
+        
     }
-
+    
     public void addAtIndex(int index, int val) {
-        if (index < 0 || index > size) {
+        if(index<0)
+        {
             return;
         }
 
-        ListNode node = new ListNode(val);
-
-        // Insert before the node currently at index
-        ListNode pred;
-        ListNode succ;
-
-        if (index < size / 2) {
-            // Find predecessor from head
-            pred = head;
-
-            for (int i = 0; i < index; i++) {
-                pred = pred.next;
-            }
-
-            succ = pred.next;
-        } else {
-            // Find successor from tail
-            succ = tail;
-
-            for (int i = size; i > index; i--) {
-                succ = succ.prev;
-            }
-
-            pred = succ.prev;
+        if(index>size)
+        {
+            return;
         }
-
-        node.prev = pred;
-        node.next = succ;
-
-        pred.next = node;
-        succ.prev = node;
-
+        ListNode curr=head;
+        for(int i=0;i<index;i++)
+        {
+            curr=curr.next;
+        }
+        ListNode newNode=new ListNode(val);
+        newNode.next=curr.next;
+        curr.next=newNode;
         size++;
     }
-
+    
     public void deleteAtIndex(int index) {
-        if (index < 0 || index >= size) {
+        if(index<0)
+        {
             return;
         }
-
-        ListNode curr;
-
-        // Find node to delete
-        if (index < size / 2) {
-            curr = head.next;
-
-            for (int i = 0; i < index; i++) {
-                curr = curr.next;
-            }
-        } else {
-            curr = tail.prev;
-
-            for (int i = size - 1; i > index; i--) {
-                curr = curr.prev;
-            }
+        if(index>=size)
+        {
+            return;
         }
-
-        // Remove curr
-        curr.prev.next = curr.next;
-        curr.next.prev = curr.prev;
-
+        ListNode curr=head;
+        for(int i=0;i<index;i++)
+        {
+            curr=curr.next;
+        }
+        curr.next=curr.next.next;
         size--;
     }
 }
+
+/**
+ * Your MyLinkedList object will be instantiated and called as such:
+ * MyLinkedList obj = new MyLinkedList();
+ * int param_1 = obj.get(index);
+ * obj.addAtHead(val);
+ * obj.addAtTail(val);
+ * obj.addAtIndex(index,val);
+ * obj.deleteAtIndex(index);
+ */
