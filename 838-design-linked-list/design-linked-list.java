@@ -5,6 +5,7 @@ class MyLinkedList {
     public MyLinkedList() {
         head=new ListNode(0);
         size=0;
+        
     }
     
     public int get(int index) {
@@ -12,6 +13,7 @@ class MyLinkedList {
         {
             return -1;
         }
+        
         if(index>=size)
         {
             return -1;
@@ -25,7 +27,7 @@ class MyLinkedList {
     }
     
     public void addAtHead(int val) {
-     addAtIndex(0,val);
+        addAtIndex(0,val);
         
     }
     
@@ -39,20 +41,21 @@ class MyLinkedList {
         {
             return;
         }
-
         if(index>size)
         {
             return;
         }
         ListNode curr=head;
-        for(int i=0;i<index;i++)
-        {
-            curr=curr.next;
-        }
-        ListNode newNode=new ListNode(val);
-        newNode.next=curr.next;
-        curr.next=newNode;
         size++;
+       for(int i=0;i<index;i++)
+       {
+        curr=curr.next;
+       }
+
+       ListNode newNode=new ListNode(val);
+       newNode.next=curr.next;
+       curr.next=newNode;
+       
     }
     
     public void deleteAtIndex(int index) {
@@ -69,6 +72,7 @@ class MyLinkedList {
         {
             curr=curr.next;
         }
+        
         curr.next=curr.next.next;
         size--;
     }
