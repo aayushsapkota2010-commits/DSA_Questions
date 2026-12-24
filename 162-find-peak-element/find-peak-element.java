@@ -1,7 +1,7 @@
 class Solution {
     public int findPeakElement(int[] nums) {
-        int low=0, high=nums.length-1;
-        int ans=0;
+        int low=0;
+        int high=nums.length-1;
 
         while(low<high)
         {
@@ -11,7 +11,7 @@ class Solution {
             {
                 low=mid+1;
             }
-            else{
+            else {
                 high=mid;
             }
         }
