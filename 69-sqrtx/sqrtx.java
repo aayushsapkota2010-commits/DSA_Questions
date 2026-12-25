@@ -1,12 +1,11 @@
 class Solution {
     public int mySqrt(int x) {
-        int low=1, high=x;
+        int low=0; int high=x;
         int ans=0;
 
         while(low<=high)
         {
             int mid=low+(high-low)/2;
-
             long val=(long)mid*mid;
 
             if(val>x)
@@ -19,6 +18,5 @@ class Solution {
             }
         }
         return ans;
-        
     }
 }
