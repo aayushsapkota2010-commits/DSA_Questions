@@ -5,20 +5,20 @@ class Solution {
 
         for(int i=0;i<s.length();i++)
         {
-            char c=s.charAt(i);
+            char ch=s.charAt(i);
 
-            if(c=='(')
+            if(ch=='(')
             {
                 stack.push(i);
             }
-            else if(c==')')
+            else if(ch==')')
             {
                 if(stack.isEmpty())
                 {
                     set.add(i);
                 }
-                else
-                {
+
+                else{
                     stack.pop();
                 }
             }
@@ -37,6 +37,7 @@ class Solution {
             {
                 continue;
             }
+
             sb.append(s.charAt(i));
         }
 
