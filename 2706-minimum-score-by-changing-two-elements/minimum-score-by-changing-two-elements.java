@@ -1,15 +1,15 @@
 class Solution {
     public int minimizeSum(int[] nums) {
+        int n=nums.length;
 
         Arrays.sort(nums);
 
-        int n=nums.length;
+        int case1= nums[n-1]-nums[2];
+        int case2= nums[n-2]-nums[1];
+        int case3=nums[n-3]-nums[0];
 
-        int ans=Math.min(nums[n-1]-nums[2],
-        Math.min(nums[n-2]-nums[1],nums[n-3]-nums[0])
-        );
-
-        return ans;
+        int result=Math.min(case1,Math.min(case2,case3));
+        return result;
         
     }
 }
